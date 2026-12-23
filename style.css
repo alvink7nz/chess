@@ -1,0 +1,209 @@
+@font-face {
+    font-family: "Baloo 2";
+    src: url("fonts/Baloo2-VariableFont_wght.ttf") format("truetype");
+    font-weight: 400 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+h1 {
+    color: rgb(188, 187, 187);
+    font-size: 20px;
+    margin: 0px;
+    font-weight: 650;
+}
+
+body {
+    background-color:rgb(51, 51, 51);
+    margin: 5px;
+    font-family: "Baloo 2";
+    font-weight: 450;
+}
+
+#board {
+    margin-left: 0px
+}
+
+#board [data-square] {
+    position: relative;
+}
+
+#board .legal-square::after {
+    content: "";
+    position: absolute;
+    inset: 28%;
+    border-radius: 50%;
+    background: rgba(100, 100, 80, 0.75);
+    pointer-events: none;
+    z-index: 10;
+}
+
+#board .legal-capture::after {
+    content: "";
+    position: absolute;
+    inset: 1%;
+    border: 5px solid rgba(100, 100, 80, 0.75);
+    pointer-events: none;
+    z-index: 10;
+}
+
+#board [data-square].king-in-check {
+    background-image: linear-gradient(
+        rgba(255, 0, 0, 0.45),
+        rgba(255, 0, 0, 0.45)
+    ) !important;
+}
+
+#maininterface {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#capturedblackpieces {
+    height: 25px;
+}
+
+#capturedwhitepieces {
+    height: 25px;
+}
+
+.captured-piece {
+    width: 25px;
+    height: 25px;
+}
+
+#advantagebar {
+    position: relative;
+    width: 50px;
+    height: 600px;
+    border: 1px solid black;
+    border-radius: 7px;
+    margin-top: 55px;
+    margin-right: 10px;
+    box-sizing: border-box;
+    overflow: visible;
+
+    background: linear-gradient(
+        to bottom,
+        black 0,
+        black var(--advantage-position, 50%),
+        white var(--advantage-position, 50%),
+        white 100%
+    );
+}
+
+#maininterface {
+    position: relative;
+}
+
+#boardandadvantagebar {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    margin-left: 10px;
+}
+
+#movehistoryandspecialbuttons {
+    width: 200px;
+}
+
+#boardsurroundings {
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    background-color: rgb(70, 70, 70);
+    border: 1px solid darkgray;
+    height: 45px;
+    width: 60px;
+    font-size: 20px;
+    border-radius: 5px
+}
+
+#advantagenumber {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+    font-weight: 200;
+    color: rgb(188, 187, 187);
+    white-space: nowrap;
+}
+
+#movehistory {
+    width: 200px;
+    height: 600px;
+    display: flex;
+    align-items: flex-start;
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#whitemovehistory {
+    width: 75px;
+    height: 600px;
+    margin-right: 25px;
+    color: rgb(188, 187, 187);
+    white-space: pre-line;
+}
+
+#blackmovehistory {
+    width: 75px;
+    height: 600px;
+    margin-right: 25px;
+    color: rgb(188, 187, 187);
+    white-space: pre-line;
+}
+
+#boardwrapper {
+    position: relative;
+}
+
+#gameendscreen {
+    display: none;
+    position: absolute;
+    inset: 25%;
+    z-index: 10;
+    margin: 0px;
+    place-items: center;
+    background: rgb(51, 51, 51);
+    color: black;
+    text-align: center;
+    border-radius: 10px
+}
+
+#endscreennewgamebutton {
+    width: 200px;
+    font-family: "Baloo 2";
+    font-weight: 200;
+    background-color: green
+}
+
+#exitendscreen {
+    background-color: rgba(0, 0, 0, 0);
+    margin-left: 200px;
+}
+
+#gameendtitle {
+    font-weight: 500;
+    font-size: 50px;
+    color: rgb(188, 187, 187)
+}
+
+#gameenddescription {
+    font-weight: 200;
+    font-size: 20px;
+    color: rgb(188, 187, 187)
+}
+
+#newgamebutton {
+    width: 185px;
+    font-family: "Baloo 2";
+    font-weight: 200;
+    background-color: green;
+    margin-bottom: 5px;
+}

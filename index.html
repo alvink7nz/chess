@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="./chessboardjs-1.0.0/css/chessboard-1.0.0.min.css">
+    <script src="https://code.jquery.com/jquery-3.8.0.min.js" integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4=" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <main id="maininterface">
+        <div id="boardandadvantagebar">
+            <div id="advantagebar">
+                <span id="advantagenumber">0.0</span>
+            </div>
+            <section id="boardsurroundings">
+                <div id="player1">
+                    <h1 id="playername1">
+                        Black
+                    </h1>
+                    <div id="capturedwhitepieces">
+                    </div>
+                </div>
+                <div id="boardwrapper">
+                    <div id="board" style="width: 600px"></div>
+                    <div id="gameendscreen">
+                        <button id="exitendscreen" type="button">&times;</button>
+                        <span id="gameendtitle"></span>
+                        <span id="gameenddescription"></span>
+                        <button id="endscreennewgamebutton" type="button">New Game</button>
+                    </div>
+                </div>
+                <div id="player2">
+                    <div id="capturedblackpieces">
+                    </div>
+                    <h1 id="playername2">
+                        White
+                    </h1>
+                </div>
+            </section>
+        </div>
+        <div id="movehistoryandspecialbuttons">
+            <section id="specialbuttons">
+                <button id="newgamebutton" type="button" title="New Game">New Game</button>
+                <button id="undobutton" type="button" title="Undo the last move">
+                    &#8617;
+                </button>
+                <button id="backbutton" type="button" title="See previous move">
+                    &#9664;
+                </button>
+                <button id="nextbutton" type="button" title="See next move">
+                    &#9654;
+                </button>
+            </section>
+            <section id="movehistory">
+                <div id="whitemovehistory"></div>
+                <div id="blackmovehistory"></div>
+            </section>
+        </div>
+    </main>
+    
+    <script src="./chessboardjs-1.0.0/js/chessboard-1.0.0.min.js"></script>
+    <script type="module" src="./boardandlogic.js"></script>
+</body>
+</html>
