@@ -194,8 +194,11 @@ document.querySelector("#undobutton").addEventListener("click", () => {
     movehistory.pop();
     movehistoryIndex = movehistory.length;
     showPosition();
+    
+    
     const lastMove = movehistory[movehistory.length - 1];
     printAdvantage(lastMove?.advantage ?? null);
+
     updateMoveHistory();
 });
 
@@ -204,8 +207,13 @@ document.querySelector("#backbutton").addEventListener("click", () => {
 
     movehistoryIndex--;
     showPosition();
-    const lastMove = movehistory[movehistory.length - 1];
-    printAdvantage(lastMove?.advantage ?? null);
+    const historyIndex = movehistoryIndex - 1;
+    const currentMove =
+        historyIndex >= 0
+            ? movehistory[historyIndex]
+            : null;
+
+    printAdvantage(currentMove?.advantage ?? null);
 });
 
 document.querySelector("#nextbutton").addEventListener("click", () => {
@@ -213,8 +221,13 @@ document.querySelector("#nextbutton").addEventListener("click", () => {
 
     movehistoryIndex++;
     showPosition();
-    const lastMove = movehistory[movehistory.length - 1];
-    printAdvantage(lastMove?.advantage ?? null);
+    const historyIndex = movehistoryIndex - 1;
+    const currentMove =
+        historyIndex >= 0
+            ? movehistory[historyIndex]
+            : null;
+
+    printAdvantage(currentMove?.advantage ?? null);
 });
 
 document.querySelector("#exitendscreen").addEventListener("click", () => {
@@ -401,22 +414,26 @@ function printAdvantage(evalObj) {
 function updateMoveHistory() {
     const whiteElement = document.getElementById("whitemovehistory");
     const blackElement = document.getElementById("blackmovehistory");
+    const numberElement = document.getElementById("movehistorynumber");
 
-    if (!whiteElement || !blackElement) return;
+    if (!whiteElement || !blackElement || !numberElement) return;
 
-    whiteElement.textContent = "";
-    blackElement.textContent = "";
+    const rows = [];
+    const whiteMoves = [];
+    const blackMoves = [];
+    const numbers = [];
 
-    for (let i = 0; i < movehistory.length; i++) {
-        const moveNumber = Math.floor(i / 2) + 1;
-        const entry = movehistory[i];
+    for (let i = 0; i < movehistory.length; i += 2) {
+        const moveNumber = i / 2 + 1;
 
-        if (i % 2 === 0) {
-            whiteElement.append(`${moveNumber}. ${entry.san}\n`);
-        } else {
-            blackElement.append(`... ${entry.san}\n`);
-        }
+        numbers.push(`${moveNumber}.`);
+        whiteMoves.push(movehistory[i].san);
+        blackMoves.push(movehistory[i + 1]?.san ?? "");
     }
+
+    numberElement.textContent = numbers.join("\n");
+    whiteElement.textContent = whiteMoves.join("\n");
+    blackElement.textContent = blackMoves.join("\n");
 }
 
 function updateCheckHighlight() {

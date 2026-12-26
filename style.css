@@ -8,7 +8,7 @@
 
 h1 {
     color: rgb(188, 187, 187);
-    font-size: 20px;
+    font-size: 1.2em;
     margin: 0px;
     font-weight: 650;
 }
@@ -108,17 +108,12 @@ body {
     width: 200px;
 }
 
-#boardsurroundings {
-    display: flex;
-    flex-direction: column;
-}
-
 button {
     background-color: rgb(70, 70, 70);
     border: 1px solid darkgray;
     height: 45px;
     width: 60px;
-    font-size: 20px;
+    font-size: 1.2em;
     border-radius: 5px
 }
 
@@ -135,28 +130,53 @@ button {
 
 #movehistory {
     width: 200px;
-    height: 600px;
+    height: 550px;
+    border-radius: 5px;
     display: flex;
-    align-items: flex-start;
-    max-height: 600px;
+    flex-direction: row;
+    align-items: center;
+    justify-items: center;
     overflow-y: auto;
     overflow-x: hidden;
+    border: 3px solid rgb(188, 187, 187);
+    margin-top: 5px
 }
 
 #whitemovehistory {
     width: 75px;
-    height: 600px;
-    margin-right: 25px;
-    color: rgb(188, 187, 187);
+    height: 500px;
+    border-radius: 5px;
+    color: white;
     white-space: pre-line;
+    background-color: rgb(70, 70, 70);
+    text-align: center;
+    margin: 0px 12px;
+    position: relative;
 }
 
 #blackmovehistory {
     width: 75px;
-    height: 600px;
-    margin-right: 25px;
-    color: rgb(188, 187, 187);
+    height: 500px;
+    border-radius: 5px;
+    color: white;
     white-space: pre-line;
+    background-color: rgb(70, 70, 70);
+    text-align: center;
+    margin: 0px 12px;
+}
+
+#movehistorynumber {
+    width: 75px;
+    height: 500px;
+    width: 10px;
+    color: white;
+    font-weight: 450;
+    font-size: 1em;
+    margin: 15px;
+    white-space: pre-line;
+    margin-right: 50px;
+    position: absolute;
+    z-index: 10;
 }
 
 #boardwrapper {
@@ -190,20 +210,43 @@ button {
 
 #gameendtitle {
     font-weight: 500;
-    font-size: 50px;
+    font-size: 3em;
     color: rgb(188, 187, 187)
 }
 
 #gameenddescription {
     font-weight: 200;
-    font-size: 20px;
+    font-size: 1.2em;
     color: rgb(188, 187, 187)
 }
 
 #newgamebutton {
-    width: 185px;
+    width: 192px;
+    height: 50px;
     font-family: "Baloo 2";
     font-weight: 200;
     background-color: green;
-    margin-bottom: 5px;
+    grid-column: 1 / span 3;
+    grid-row-start: 1
+}
+
+#specialbuttons {
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 60px 1fr;
+}
+
+#undobutton {
+    grid-column-start: 1;
+    grid-row-start: 2
+}
+#backbutton {
+    grid-column-start: 2;
+    grid-row-start: 2
+}
+#nextbutton {
+    grid-column-start: 3;
+    grid-row-start: 2
 }
